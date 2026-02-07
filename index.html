@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortest Path Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Menu Screen -->
+        <div id="menuScreen" class="game-card menu-card">
+            <h1>🎯 Shortest Path Challenge</h1>
+            <p class="subtitle">
+                Find the shortest route from top-left to bottom-right through 10 challenging levels!
+            </p>
+            <div class="input-container">
+                <input type="text" id="playerNameInput" placeholder="Enter your Seneca email" />
+            </div>
+            <button class="btn btn-primary" id="startBtn">Start Game</button>
+            
+            <div class="instructions">
+                <h3>How to Play:</h3>
+                <ul>
+                    <li> <b> Enter your Seneca email!</b></li>
+                    <li> <b> Maximum time allowed is 8 minutes! </b></li>
+                    <li>Click adjacent cells to create your path</li>
+                    <li>Avoid obstacles (shown in gray)</li>
+                    <li>Find the shortest route to win each level</li>
+                    <li>Complete all 10 levels as fast as possible!</li>
+                </ul>
+            </div>
+
+            <!-- Leaderboard Section -->
+            <div class="leaderboard-section">
+                <h3>🏆 Leaderboard</h3>
+                <div id="leaderboardList" class="leaderboard-list">
+                    <p class="no-scores">No scores yet. Be the first to play!</p>
+                </div>
+                <button class="btn-clear-leaderboard" id="clearLeaderboardBtn">Clear Leaderboard</button>
+            </div>
+        </div>
+        
+        <!-- Playing Screen -->
+        <div id="playingScreen" class="game-card hidden">
+            <div class="header">
+                <div class="level-info">
+                    <h2 id="levelTitle">Level 1/10</h2>
+                    <p class="player-name" id="playerDisplay">Player: </p>
+                </div>
+                <div class="stats">
+                    <div class="timer" id="timer">0:00</div>
+                    <div class="moves-info" id="movesInfo">Moves: 0 | Optimal: 0</div>
+                </div>
+            </div>
+            
+            <div id="messageBox" class="message hidden"></div>
+            
+            <div class="grid-container">
+                <div class="grid-wrapper" id="gridWrapper"></div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-reset" id="resetBtn">Reset Level</button>
+                <button class="btn-quit" id="quitBtn">Quit Game</button>
+            </div>
+        </div>
+        
+        <!-- Complete Screen -->
+        <div id="completeScreen" class="game-card menu-card hidden">
+            <h1>🎉 Congratulations!</h1>
+            <p class="subtitle" id="winnerName"></p>
+            <div class="complete-stats">
+                <div class="stat-row">
+                    <strong>Levels Completed:</strong> 10/10
+                </div>
+                <div class="final-time" id="finalTime">Total Time: 0:00</div>
+                <div class="rank-message" id="rankMessage"></div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+                <button class="btn btn-secondary" id="viewLeaderboardBtn">View Leaderboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>

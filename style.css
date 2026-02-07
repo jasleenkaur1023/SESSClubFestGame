@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+
+.game-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.menu-card {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 48px;
+    color: #667eea;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.input-container {
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    padding: 15px 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid #667eea;
+    width: 100%;
+    max-width: 300px;
+    outline: none;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 20px;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.instructions {
+    margin-top: 40px;
+    padding: 20px;
+    background: #f8f9ff;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.instructions h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.instructions ul {
+    color: #666;
+    line-height: 2;
+    padding-left: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.level-info h2 {
+    color: #667eea;
+    margin-bottom: 5px;
+}
+
+.player-name {
+    color: #666;
+    font-size: 14px;
+}
+
+.stats {
+    text-align: right;
+}
+
+.timer {
+    font-size: 24px;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.moves-info {
+    font-size: 14px;
+    color: #666;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.message-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.message-error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.grid-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.grid-wrapper {
+    display: inline-block;
+    padding: 10px;
+    background: #f8f9ff;
+    border-radius: 10px;
+}
+
+.grid-row {
+    display: flex;
+}
+
+.cell {
+    border: 2px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cell.obstacle {
+    background: #333;
+    cursor: default;
+}
+
+.cell.start {
+    background: #4ade80;
+}
+
+.cell.end {
+    background: #f59e0b;
+}
+
+.cell.current {
+    background: #667eea;
+}
+
+.cell.path {
+    background: #a5b4fc;
+}
+
+.cell.empty:hover {
+    background: #f3f4f6;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-reset {
+    padding: 12px 30px;
+    font-size: 16px;
+    background: #f59e0b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-quit {
+    padding: 12px 30px;
+    font-size: 16px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.complete-stats {
+    background: #f8f9ff;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-row {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.final-time {
+    font-size: 32px;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Leaderboard Styles */
+.leaderboard-section {
+    margin-top: 40px;
+    padding: 20px;
+    background: #f8f9ff;
+    border-radius: 10px;
+}
+
+.leaderboard-section h3 {
+    color: #667eea;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 24px;
+}
+
+.leaderboard-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.leaderboard-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.leaderboard-entry.top-rank {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    font-weight: bold;
+}
+
+.leaderboard-entry.second-rank {
+    background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+    font-weight: bold;
+}
+
+.leaderboard-entry.third-rank {
+    background: linear-gradient(135deg, #cd7f32 0%, #e8a87c 100%);
+    font-weight: bold;
+}
+
+.entry-rank {
+    font-weight: bold;
+    color: #667eea;
+    min-width: 30px;
+}
+
+.entry-name {
+    flex: 1;
+    color: #333;
+    margin: 0 15px;
+}
+
+.entry-stats {
+    text-align: right;
+    color: #666;
+    font-size: 14px;
+}
+
+.entry-time {
+    font-weight: bold;
+    color: #667eea;
+}
+
+.no-scores {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+}
+
+.btn-clear-leaderboard {
+    padding: 10px 20px;
+    font-size: 14px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: transform 0.2s;
+}
+
+.btn-clear-leaderboard:hover {
+    transform: scale(1.02);
+    background: #dc2626;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+.rank-message {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fef3c7;
+    border-radius: 8px;
+    color: #92400e;
+    font-weight: bold;
+    text-align: center;
+}
+
